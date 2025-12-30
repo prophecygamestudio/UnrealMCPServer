@@ -6,7 +6,7 @@
 #include "Engine/Blueprint.h"
 #include "K2Node.h"
 #include "UObject/UObjectGlobals.h"
-#include "HAL/PlatformFilemanager.h"
+#include "HAL/PlatformFileManager.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Exporters/Exporter.h"

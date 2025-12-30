@@ -12,7 +12,9 @@
 #include "UObject/UObjectGlobals.h"
 #include "UObject/Package.h"
 #include "Editor/UnrealEd/Public/UnrealEd.h"
-#include "HAL/PlatformFilemanager.h"
+#if !PLATFORM_LINUX
+#include "HAL/PlatformFileManager.h"
+#endif
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
 #include "Factories/Factory.h"
@@ -804,6 +806,7 @@ bool FUMCP_AssetTools::BatchExportAssets(TSharedPtr<FJsonObject> arguments, TArr
 		Params.format = TEXT("T3D");
 	}
 
+#if !PLATFORM_LINUX
 	// Convert output folder to absolute path
 	FString AbsoluteOutputFolder = FPaths::ConvertRelativePathToFull(Params.outputFolder);
 	IPlatformFile& PlatformFile = FPlatformFileManager::Get().GetPlatformFile();
@@ -937,6 +940,7 @@ bool FUMCP_AssetTools::BatchExportAssets(TSharedPtr<FJsonObject> arguments, TArr
 
 	UE_LOG(LogUnrealMCPServer, Log, TEXT("BatchExportAssets: Completed batch export. Exported: %d, Failed: %d"), 
 		Result.exportedCount, Result.failedCount);
+#endif
 	
 	return true;
 }
@@ -1105,6 +1109,7 @@ bool FUMCP_AssetTools::ImportAsset(TSharedPtr<FJsonObject> arguments, TArray<FUM
 		return false;
 	}
 
+#if !PLATFORM_LINUX
 	// Convert to absolute paths
 	FString AbsoluteFilePath;
 	FString AbsoluteT3DFilePath;
@@ -1373,6 +1378,7 @@ bool FUMCP_AssetTools::ImportAsset(TSharedPtr<FJsonObject> arguments, TArray<FUM
 		ImportedFiles += AbsoluteT3DFilePath;
 	}
 	UE_LOG(LogUnrealMCPServer, Log, TEXT("Successfully imported %d object(s) from file(s): %s"), Result.importedObjects.Num(), *ImportedFiles);
+#endif
 	
 	return true;
 }

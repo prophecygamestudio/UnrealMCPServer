@@ -43,11 +43,15 @@ public class UnrealMCPServer : ModuleRules
 				"AssetRegistry", // For Blueprint search functionality
 				"BlueprintGraph", // For Blueprint graph analysis
 				"AssetTools", // For UFactory and asset import functionality
-				"Projects", // For IPluginManager to check plugin availability
-				"LiveCoding" // For ILiveCodingModule to trigger compilations
+				"Projects" // For IPluginManager to check plugin availability
 				// ... add private dependencies that you statically link with here ...	
 			}
 			);
+
+			if (Target.Platform == UnrealTargetPlatform.Win64)
+			{
+				PrivateDependencyModuleNames.Add("LiveCoding"); // For ILiveCodingModule to trigger compilations
+			}
 		
 		DynamicallyLoadedModuleNames.AddRange(
 			new string[]
