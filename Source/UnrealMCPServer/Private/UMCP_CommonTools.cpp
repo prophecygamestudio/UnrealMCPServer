@@ -1,4 +1,4 @@
-#include "UMCP_CommonTools.h"
+﻿#include "UMCP_CommonTools.h"
 #include "UMCP_Server.h"
 #include "UMCP_Types.h"
 #include "UnrealMCPServerModule.h"
@@ -9,7 +9,9 @@
 #include "Toolkits/FConsoleCommandExecutor.h"
 #include "Editor/UnrealEd/Public/Editor.h"
 #include "HAL/PlatformOutputDevices.h"
+#if PLATFORM_WINDOWS
 #include "ILiveCodingModule.h"
+#endif
 #include "Modules/ModuleManager.h"
 #include "HAL/PlatformProcess.h"
 #include "HAL/PlatformTime.h"
@@ -376,6 +378,7 @@ bool FUMCP_CommonTools::RequestEditorCompile(TSharedPtr<FJsonObject> arguments, 
 
 	UE_LOG(LogUnrealMCPServer, Log, TEXT("RequestEditorCompile: Requesting editor compilation (timeout: %.1f seconds)"), Params.timeoutSeconds);
 
+#if PLATFORM_WINDOWS
 	// Check if Live Coding is available
 	ILiveCodingModule* LiveCodingModule = FModuleManager::GetModulePtr<ILiveCodingModule>(TEXT("LiveCoding"));
 	if (!LiveCodingModule)
@@ -550,8 +553,12 @@ bool FUMCP_CommonTools::RequestEditorCompile(TSharedPtr<FJsonObject> arguments, 
 		// If it returned false, the result was already serialized with an error message
 		return bHandleSuccess;
 	}
+#else
+	return false;
+#endif
 }
 
+#if PLATFORM_WINDOWS
 bool FUMCP_CommonTools::HandleCompilationComplete(ILiveCodingModule* LiveCodingModule, ELiveCodingCompileResult CompileResult, FUMCP_RequestEditorCompileResult& Result, FUMCP_CallToolResultContent& Content)
 {
 	// Give a small delay to ensure log files are written
@@ -695,3 +702,4 @@ bool FUMCP_CommonTools::HandleCompilationComplete(ILiveCodingModule* LiveCodingM
 
 	return true;
 }
+#endif

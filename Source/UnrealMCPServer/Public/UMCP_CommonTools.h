@@ -1,7 +1,9 @@
-#pragma once
+﻿#pragma once
 
 #include "UMCP_Types.h"
+#if PLATFORM_WINDOWS
 #include "ILiveCodingModule.h"
+#endif
 #include "UMCP_CommonTools.generated.h"
 
 // Common Tools Parameter and Result Types
@@ -175,5 +177,7 @@ private:
 	bool ExecuteConsoleCommand(TSharedPtr<FJsonObject> arguments, TArray<FUMCP_CallToolResultContent>& OutContent);
 	bool GetLogFilePath(TSharedPtr<FJsonObject> arguments, TArray<FUMCP_CallToolResultContent>& OutContent);
 	bool RequestEditorCompile(TSharedPtr<FJsonObject> arguments, TArray<FUMCP_CallToolResultContent>& OutContent);
+#if PLATFORM_WINDOWS
 	bool HandleCompilationComplete(ILiveCodingModule* LiveCodingModule, ELiveCodingCompileResult CompileResult, FUMCP_RequestEditorCompileResult& Result, FUMCP_CallToolResultContent& Content);
+#endif
 };
